@@ -12,7 +12,6 @@ export function* login(api, action) {
     rememberMe: true,
   };
   const response = yield call(api.login, authObj);
-
   // success?
   if (response.ok) {
     yield call(api.setAuthToken, response.data.id_token);

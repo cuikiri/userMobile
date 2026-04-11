@@ -13,8 +13,9 @@ export default function () {
   // Redireciona se já estiver logado
   useEffect(() => {
     if (!account) {
-      router.replace('/(auth)'); // Ajuste o caminho conforme sua estrutura
+      router.push('/(auth)'); // Ajuste o caminho conforme sua estrutura
     }
   }, [account]);
   
+  return ('');
 }

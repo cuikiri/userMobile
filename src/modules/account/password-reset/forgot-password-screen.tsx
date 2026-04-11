@@ -4,10 +4,10 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import { useDispatch, useSelector } from 'react-redux'; // 2. Hooks do Redux
 import * as Yup from 'yup';
 
-import Form from '../../../shared/components/form/jhi-form';
-import FormButton from '../../../shared/components/form/jhi-form-button';
-import FormField from '../../../shared/components/form/jhi-form-field';
-import { useDidUpdateEffect } from '../../../shared/util/use-did-update-effect';
+import Form from '@/shared/components/form/jhi-form';
+import FormButton from '@/shared/components/form/jhi-form-button';
+import FormField from '@/shared/components/form/jhi-form-field';
+import { useDidUpdateEffect } from '@/shared/util/use-did-update-effect';
 import styles from './forgot-password-screen.styles';
 
 // 3. Importe a action do seu novo Slice

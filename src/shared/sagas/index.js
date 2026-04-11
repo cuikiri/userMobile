@@ -74,6 +74,7 @@ export default function* root() {
     takeLatest(LoginTypes.LOGOUT_REQUEST, logout, api),
 
     takeLatest(DadosPessoaisTypes.DADOS_PESSOAIS_REQUEST, DadosPessoaisSagas.getDadosPessoais, api),
+    takeLatest(DadosPessoaisTypes.DADOS_PESSOAIS_BY_USER_REQUEST, DadosPessoaisSagas.getDadosPessoaisByUser, api),
     takeLatest(DadosPessoaisTypes.DADOS_PESSOAIS_ALL_REQUEST, DadosPessoaisSagas.getAllDadosPessoais, api),
     takeLatest(DadosPessoaisTypes.DAOOS_PESSOAIS_UPDATE_REQUEST, DadosPessoaisSagas.updateDadosPessoais, api),
     takeLatest(DadosPessoaisTypes.DADOS_PESSOAIS_DELETE_REQUEST, DadosPessoaisSagas.deleteDadosPessoais, api),

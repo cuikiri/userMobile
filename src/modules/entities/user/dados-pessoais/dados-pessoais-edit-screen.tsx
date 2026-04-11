@@ -63,6 +63,7 @@ const formValueToEntity = (value: any) => {
 
 // convenience methods for customizing the mapping of the entity to/from the form value
 const entityToFormValue = (value: any) => {
+  console.log('entityToFormValue -> ', value);
   if (!value) {
     return {};
   }

@@ -8,6 +8,7 @@ import * as Yup from 'yup';
 import Form from '@/shared/components/form/jhi-form';
 import FormButton from '@/shared/components/form/jhi-form-button';
 import FormField from '@/shared/components/form/jhi-form-field';
+import PasswordField from '@/shared/components/password-input/password-input';
 import { useDidUpdateEffect } from '@/shared/util/use-did-update-effect';
 import styles from './register-screen.styles';
 
@@ -55,7 +56,7 @@ function RegisterScreen() {
   const emailRef = useRef<any>(null);
   const passwordRef = useRef<any>(null);
   const confirmPasswordRef = useRef<any>(null);
-
+  console.log('Register');
   return (
     <KeyboardAwareScrollView 
       contentContainerStyle={styles.container} 
@@ -89,7 +90,7 @@ function RegisterScreen() {
           keyboardType="email-address"
           textContentType="username"
         />
-        <FormField
+        <PasswordField
           ref={passwordRef}
           name="password"
           label="Password"
@@ -100,7 +101,7 @@ function RegisterScreen() {
           onSubmitEditing={() => confirmPasswordRef.current?.focus()}
           textContentType="password"
         />
-        <FormField
+        <PasswordField
           ref={confirmPasswordRef}
           name="confirmPassword"
           label="Confirm Password"

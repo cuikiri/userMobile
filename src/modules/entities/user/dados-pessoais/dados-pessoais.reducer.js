@@ -9,6 +9,7 @@ const INITIAL_STATE = {
   updating: false,
   deleting: false,
   updateSuccess: false,
+  dadosPessoaisDecision: { },
   dadosPessoais: { id: undefined },
   dadosPessoaisList: [],
   errorOne: null,
@@ -29,6 +30,12 @@ const dadosPessoaisSlice = createSlice({
       state.errorOne = null;
       state.dadosPessoais = INITIAL_STATE.dadosPessoais;
     },
+    dadosPessoaisByUserRequest: (state) => {
+      state.fetchingOne = true;
+      state.errorOne = null;
+      state.dadosPessoais = INITIAL_STATE.dadosPessoais;
+      state.dadosPessoaisDecision = INITIAL_STATE.dadosPessoaisDecision;
+    },
     dadosPessoaisAllRequest: (state, action) => {
       state.fetchingAll = true;
       state.errorAll = null;
@@ -46,6 +53,11 @@ const dadosPessoaisSlice = createSlice({
       state.fetchingOne = false;
       state.errorOne = null;
       state.dadosPessoais = action.payload; // action.payload = dadosPessoais
+    },
+    dadosPessoaisMultiSuccess: (state, action) => {
+      state.fetchingOne = false;
+      state.errorOne = null;
+      state.dadosPessoaisDecision = action.payload; // action.payload = dadosPessoais
     },
     dadosPessoaisAllSuccess: (state, action) => {
       const { dadosPessoaisList, headers } = action.payload;
@@ -99,10 +111,12 @@ const dadosPessoaisSlice = createSlice({
 /* ------------- Exportando ------------- */
 export const { 
   dadosPessoaisRequest, 
+  dadosPessoaisByUserRequest,
   dadosPessoaisAllRequest, 
   dadosPessoaisUpdateRequest, 
   dadosPessoaisDeleteRequest, 
   dadosPessoaisSuccess, 
+  dadosPessoaisMultiSuccess,
   dadosPessoaisAllSuccess, 
   dadosPessoaisUpdateSuccess,
   dadosPessoaisDeleteSuccess,
@@ -118,10 +132,12 @@ export const DadosPessoaisActions = dadosPessoaisSlice.actions;
 // Mantém compatibilidade com tipos se as Sagas ainda usarem strings
 export const DadosPessoaisTypes = {
   DADOS_PESSOAIS_REQUEST: dadosPessoaisSlice.actions.dadosPessoaisRequest.type,
+  DADOS_PESSOAIS_BY_USER_REQUEST: dadosPessoaisSlice.actions.dadosPessoaisByUserRequest.type,
   DADOS_PESSOAIS_ALL_REQUEST: dadosPessoaisSlice.actions.dadosPessoaisAllRequest.type,
   DAOOS_PESSOAIS_UPDATE_REQUEST: dadosPessoaisSlice.actions.dadosPessoaisUpdateRequest.type,
   DADOS_PESSOAIS_DELETE_REQUEST: dadosPessoaisSlice.actions.dadosPessoaisDeleteRequest.type,
   DADOS_PESSOAIS_SUCCESS: dadosPessoaisSlice.actions.dadosPessoaisSuccess.type,
+  DADOS_PESSOAIS_MULTI_SUCCESS: dadosPessoaisSlice.actions.dadosPessoaisMultiSuccess.type,
   DADOS_PESSOAIS_ALL_SUCCESS: dadosPessoaisSlice.actions.dadosPessoaisAllSuccess.type,
   DADOS_PESSOAIS_UPDATE_SUCCESS: dadosPessoaisSlice.actions.dadosPessoaisUpdateSuccess.type,
   DADOS_PESSOAIS_DELETE_SUCCESS: dadosPessoaisSlice.actions.dadosPessoaisDeleteSuccess.type,

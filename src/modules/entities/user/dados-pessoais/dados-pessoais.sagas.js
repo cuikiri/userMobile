@@ -6,6 +6,7 @@ import {
   dadosPessoaisDeleteFailure,
   dadosPessoaisDeleteSuccess,
   dadosPessoaisFailure,
+  dadosPessoaisMultiSuccess,
   dadosPessoaisSuccess,
   dadosPessoaisUpdateFailure,
   dadosPessoaisUpdateSuccess
@@ -14,7 +15,6 @@ import {
 function* getDadosPessoais(api, action) {
   // No RTK, os argumentos do dispatch vêm em action.payload
   const dadosPessoaisId = action.payload.dadosPessoaisId; 
-  
   const apiCall = call(api.getDadosPessoais, dadosPessoaisId);
   const response = yield call(callApi, apiCall);
 
@@ -24,6 +24,19 @@ function* getDadosPessoais(api, action) {
     yield put(dadosPessoaisFailure(response.data));
   }
 }
+
+function* getDadosPessoaisByUser(api) {
+  const apiCall = call(api.getDadosPessoaisByUser);
+  const response = yield call(callApi, apiCall);
+
+  if (response.ok) {
+    yield put(dadosPessoaisMultiSuccess(response.data));
+  } else {
+    yield put(dadosPessoaisFailure(response.data));
+  }
+}
+
+
 
 function* getAllDadosPessoais(api, action) {
   const options = action.payload;
@@ -44,7 +57,6 @@ function* getAllDadosPessoais(api, action) {
 
 function* updateDadosPessoais(api, action) {
   const dadosPessoais = action.payload;
-  console.log('updateDadosPessoais -> ', dadosPessoais.id)
   const idIsNotNull = !(dadosPessoais.id === null || dadosPessoais.id === undefined);
   //const idIsNotNull = !(dadosPessoais.id === null || dadosPessoais.id === undefined);
   // Mantém a lógica de decidir entre update ou create
@@ -73,6 +85,7 @@ function* deleteDadosPessoais(api, action) {
 export default {
   getAllDadosPessoais,
   getDadosPessoais,
+  getDadosPessoaisByUser,
   deleteDadosPessoais,
   updateDadosPessoais,
 };

@@ -1,5 +1,5 @@
-import React from 'react';
 import { Formik } from 'formik';
+import React from 'react';
 import * as Yup from 'yup';
 
 export default React.forwardRef((props, ref) => {
@@ -11,13 +11,15 @@ export default React.forwardRef((props, ref) => {
 
   // ensure an initial value is provided for each field
   fields.forEach(({ name, inputType }) => {
-    if (!initialValues[name]) {
-      if (inputType === 'date' || inputType === 'datetime') {
-        initialValues[name] = new Date();
-      } else if (inputType === 'select-multiple') {
-        initialValues[name] = [];
-      } else {
-        initialValues[name] = '';
+    if (name && inputType) {
+      if (!initialValues[name]) {
+        if (inputType === 'date' || inputType === 'datetime') {
+          initialValues[name] = new Date();
+        } else if (inputType === 'select-multiple') {
+          initialValues[name] = [];
+        } else {
+          initialValues[name] = '';
+        }
       }
     }
   });

@@ -61,6 +61,7 @@ const create = (baseURL = AppConfig.apiUrl) => {
   const deleteUser = userId => api.delete(`api/users/${userId}`);
 
   const getDadosPessoais = dadosPessoaisId => api.get(`api/dados-pessoais/${dadosPessoaisId}`);
+  const getDadosPessoaisByUser = () => api.get(`api/dados-pessoais/user`);
   const getAllDadosPessoais = options => api.get('api/dados-pessoais', options);
   const createDadosPessoais = dadosPessoais => api.post('api/dados-pessoais', dadosPessoais);
   const updateDadosPessoais = dadosPessoais => api.put(`api/dados-pessoais/${dadosPessoais.id}`, dadosPessoais);
@@ -179,6 +180,7 @@ const create = (baseURL = AppConfig.apiUrl) => {
     updateDadosPessoais,
     getAllDadosPessoais,
     getDadosPessoais,
+    getDadosPessoaisByUser,
     deleteDadosPessoais,
 
     createEndereco,
